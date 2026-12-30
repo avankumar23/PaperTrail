@@ -1,0 +1,15 @@
+{
+  "name": "papertrail",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Document order tracking and operations prioritization",
+  "scripts": {
+    "setup": "npm install && npm ci --prefix backend && npm ci --prefix frontend && npm run db:setup --prefix backend",
+    "dev": "concurrently -k -n API,WEB \"npm run start:dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "test": "npm test --prefix backend -- --runInBand && npm run test:e2e --prefix backend -- --runInBand",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
